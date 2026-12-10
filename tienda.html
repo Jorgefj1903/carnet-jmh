@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haz tu pedido · Carnet JMH</title>
+<meta name="theme-color" content="#ff924f">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root{ --naranja:#ff924f; --naranja-prof:#b9531a; --verde-osc:#0c4a2a; --tinta:#2a1f16; }
+  *{box-sizing:border-box;margin:0}
+  body{
+    font-family:"Josefin Sans",system-ui,sans-serif;color:var(--tinta);
+    background-color:#c8202f;
+    background-image:repeating-linear-gradient(45deg,rgba(15,15,15,.62) 0 15px,transparent 15px 30px),repeating-linear-gradient(-45deg,rgba(15,15,15,.62) 0 15px,transparent 15px 30px);
+    background-attachment:fixed;
+    padding:max(14px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));
+    display:flex;justify-content:center;min-height:100vh;
+  }
+  .envoltorio{width:100%;max-width:440px}
+  .panel{background:#fff;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.4);border:4px solid var(--naranja);overflow:hidden}
+  .cab{background:var(--naranja);display:flex;align-items:center;gap:12px;padding:10px 14px;color:var(--verde-osc)}
+  .cab img{width:56px;height:56px;background:#fff;border-radius:50%;padding:3px}
+  .cab h1{font-family:"Permanent Marker",cursive;font-weight:400;font-size:19px;line-height:1.2;text-transform:uppercase}
+  .cuerpo{padding:16px}
+  .pie{background:var(--naranja);text-align:center;padding:12px}
+  .volver{display:inline-block;color:var(--verde-osc);font-weight:700;font-size:16px;text-decoration:none}
+  .msg{text-align:center;padding:24px 12px;font-size:16px;line-height:1.4}
+  .intro{font-size:15px;line-height:1.4;color:#5c4e3d;margin-bottom:14px;text-align:center}
+  h2{font-family:"Permanent Marker",cursive;font-weight:400;font-size:22px;line-height:1.2;color:var(--verde-osc)}
+
+  .rejilla{display:grid;gap:12px}
+  .item{display:block;border:2px solid var(--naranja);border-radius:14px;overflow:hidden;background:#fffaf5;text-decoration:none;color:var(--tinta);text-align:center}
+  .foto{aspect-ratio:3/2;width:100%;display:flex;align-items:center;justify-content:center;background:#fff;color:#b9a08c;font-size:13px;overflow:hidden}
+  .foto img{width:100%;height:100%;object-fit:contain}
+  .item b{display:block;font-size:15px;padding:8px 8px 2px;line-height:1.25}
+  .item span{display:block;font-size:18px;font-weight:700;color:var(--naranja-prof);padding-bottom:9px}
+
+  .grande{border:2px solid var(--naranja);border-radius:14px;overflow:hidden;margin-bottom:12px}
+  .precio{font-size:24px;font-weight:700;color:var(--naranja-prof);margin-top:4px}
+  .rotulo{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#8a5a3a;font-weight:600;margin:16px 0 7px}
+  .tallas{display:flex;flex-wrap:wrap;gap:8px}
+  .tallas button{min-width:52px;padding:10px 12px;border-radius:12px;border:2px solid var(--naranja);background:#fff;font:700 16px "Josefin Sans",system-ui,sans-serif;color:var(--verde-osc);cursor:pointer}
+  .tallas button[aria-pressed="true"]{background:var(--verde-osc);border-color:var(--verde-osc);color:#fff}
+  .publico button{flex:1}
+  .guia{display:inline-block;margin-top:12px;color:var(--naranja-prof);font-weight:700;font-size:16px}
+  details summary{cursor:pointer;text-decoration:underline;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  .tabla{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px;text-align:center}
+  .tabla th{background:var(--naranja);color:var(--verde-osc);padding:7px 4px}
+  .tabla td{padding:6px 4px;border-bottom:1px solid #ffd9bd}
+  .tabla tr.mia td{background:#dff2e6;font-weight:700}
+  .como{font-size:14px;line-height:1.4;color:#5c4e3d;margin-top:8px}
+  .cant{display:inline-flex;align-items:center;gap:12px}
+  .cant button{width:40px;height:40px;border-radius:50%;border:2px solid var(--naranja);background:#fff1e4;font-size:22px;font-weight:700;color:var(--verde-osc);cursor:pointer;line-height:1}
+  .cant b{font-size:20px;min-width:24px;text-align:center}
+
+  .boton{display:block;width:100%;margin-top:16px;text-align:center;text-decoration:none;background:var(--verde-osc);border:2px solid var(--verde-osc);color:#fff;font:700 17px "Josefin Sans",system-ui,sans-serif;padding:13px 14px;border-radius:999px;cursor:pointer}
+  .boton.claro{background:#fff1e4;border-color:var(--naranja);color:var(--verde-osc)}
+  .boton:disabled{opacity:.55;cursor:default}
+
+  .linea{border:2px solid var(--naranja);border-radius:14px;padding:11px 13px;margin-top:10px;background:#fffaf5}
+  .linea .arriba{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:16px}
+  .linea .abajo{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+  .linea small{display:block;font-size:14px;color:#5c4e3d;font-weight:400;margin-top:2px}
+  .quitar{background:none;border:0;color:#b3202f;font:700 15px "Josefin Sans",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+  .total{display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin-top:16px;color:var(--verde-osc)}
+  .nota{border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.4;margin-top:14px;text-align:center}
+  .nota.ok{background:#e6f7ec;color:#0c4a2a;border:2px solid #1fb85a}
+  .nota.falta{background:#fff4d6;color:#6b4a00;border:2px solid #e8b320}
+  .nota.mal{background:#fdeaec;color:#8f1420;border:2px solid #b3202f}
+  .nota.info{background:#fff1e4;color:#5c4e3d;border:2px solid var(--naranja)}
+</style>
+</head>
+<body>
+<div class="envoltorio"><div class="panel">
+  <div class="cab"><img src="logo.png" alt=""><h1>Haz tu pedido</h1></div>
+  <div class="cuerpo" id="vista"><p class="msg">Cargando la tienda…</p></div>
+  <div class="pie"><a class="volver" id="volver" href="./">← Volver a mi carnet</a></div>
+</div></div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbygqNvyAZhd2ux8o__NbCyV1d2k9kJ8WoAbU4vyn4dUU82KK3fY7eK7n-GP6CFT8Mfw9A/exec';
+const MAX = 20;
+// Medidas en cm [talla, ancho, largo] de las fichas del fabricante.
+// El nombre de cada tabla es lo que se escribe en la columna "Guia de tallas" de la hoja.
+const tabla = (tallas, anchos, largos) => tallas.split(',').map((t, i) => [t, anchos.split(' ')[i], largos.split(' ')[i]]);
+const ADULTO = 'XS,S,M,L,XL,XXL,3XL,4XL,5XL';
+const GUIAS = {
+  'sudadera-capucha-cremallera': tabla(ADULTO, '52 54 56 58 60 62 64 66 68', '67 69 70 71 72 74 76 78 80'),   // JHK SWUAHOOD
+  'sudadera-capucha':  tabla(ADULTO, '52 54 56 58 60 62 64 67 69', '68 69 70 71 72 74 76 78 80'),              // JHK SWRAKNG
+  'sudadera-cremallera': tabla('XS,S,M,L,XL,XXL,3XL', '52 54 56 58 60 62 64', '67 69 72 74 76 78 80'),         // JHK SWRAFUZIP
+  'sudadera-clasica':  tabla(ADULTO, '51 54 57 60 63 66 70 73 76', '63 66 69 72 76 78 81 83 85'),              // JHK SWRA290
+  'camiseta':          tabla('S,M,L,XL,XXL,3XL', '48,5 53,5 56 61 66 71', '69,5 72 74,5 77 78,5 80'),          // Fruit of the Loom 61-036-0
+  'sudadera-infantil': tabla('1-2 años,3-4 años,5-6 años,7-8 años,9-11 años,12-14 años', '33 36 39 42 46 50', '40 43 46 53 58 61'), // JHK SWRK*, las cuatro iguales
+  'camiseta-mujer':    tabla('XS,S,M,L,XL,XXL', '41,5 44 46,5 49 51,5 54', '62 63 64 65 66 67'),                    // Fruit of the Loom, modelo mujer
+  'camiseta-infantil': tabla('3-4 años,5-6 años,7-8 años,9-11 años,12-13 años,14-15 años', '38 40,5 43 46 48,5 53,5', '45 50 55 60 65 72') // 61-033-0
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function leer(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function guardar(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+function borrar(k){ try { localStorage.removeItem(k); } catch(e){} }
+const token = new URLSearchParams(location.search).get('t') || leer('jmh_t');
+const CLAVE = 'jmh_borrador_' + token;
+const $v = document.getElementById('vista');
+if (token) document.getElementById('volver').href = './?t=' + encodeURIComponent(token);
+
+let T = null;          // datos de la tienda
+let lineas = [];       // lo que el socio tiene en "Mi pedido"
+let aviso = null;      // mensaje tras una accion: { tipo, texto }
+let sel = { modelo: '', codigo: '', talla: '', cantidad: 1 };
+let guiaAbierta = false;
+let enviando = false;
+
+const euros = n => n.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
+const producto = c => T.productos.find(p => p.codigo === c);
+// Las filas (adulto, hombre, mujer, nino) de una misma prenda comparten "modelo"
+const variantes = m => T.productos.filter(p => p.modelo === m);
+const precios = vs => new Set(vs.map(v => v.precio)).size === 1
+  ? euros(vs[0].precio)
+  : vs.map(v => (v.publico ? v.publico + ' ' : '') + euros(v.precio)).join(' · ');
+// Acepta un nombre de archivo (carpeta productos/) o un enlace completo
+const ruta = f => /^https?:\/\//i.test(f) ? f : 'productos/' + encodeURIComponent(f);
+// Tabla incluida en la pagina o, si no, archivo o enlace
+function guiaTallas(p){
+  if (!p.guia) return '';
+  if (!Object.prototype.hasOwnProperty.call(GUIAS, p.guia)) return '<a class="guia" href="' + esc(ruta(p.guia)) + '" target="_blank" rel="noopener">📏 Ver guía de tallas</a>';
+  return '<details' + (guiaAbierta ? ' open' : '') + '><summary class="guia">📏 Ver guía de tallas</summary>' +
+    '<table class="tabla"><tr><th>Talla</th><th>Ancho (cm)</th><th>Largo (cm)</th></tr>' +
+    GUIAS[p.guia].map(f => '<tr' + (f[0] === sel.talla ? ' class="mia"' : '') + '><td><b>' + f[0] + '</b></td><td>' + f[1] + '</td><td>' + f[2] + '</td></tr>').join('') +
+    '</table><p class="como">Pon extendida una prenda que te quede bien y compara: <b>ancho</b> de axila a axila y <b>largo</b> desde el hombro (junto al cuello) hasta abajo.</p></details>';
+}
+const foto = p => p.imagen
+  ? '<div class="foto"><img src="' + esc(ruta(p.imagen)) + '" alt="' + esc(p.nombre) + '"></div>'
+  : '<div class="foto">Foto pendiente</div>';
+const firma = l => l.map(x => x.codigo + '|' + x.talla + '|' + x.cantidad).sort().join(';');
+const confirmadas = () => T.pedido.map(x => ({ codigo: x.codigo, talla: x.talla, cantidad: x.cantidad }));
+const pendiente = () => firma(lineas) !== firma(confirmadas());
+const unidades = () => lineas.reduce((s, l) => s + l.cantidad, 0);
+const total = () => lineas.reduce((s, l) => s + (producto(l.codigo) ? producto(l.codigo).precio * l.cantidad : 0), 0);
+function cambiado(){ if (pendiente()) guardar(CLAVE, JSON.stringify(lineas)); else borrar(CLAVE); }
+
+function cabecera(){
+  if (!T.abierta) return '<div class="nota info">El plazo para pedir está cerrado. Puedes consultar tu pedido.</div>';
+  return '<p class="intro">' + (T.limite ? 'Puedes pedir y cambiar tu pedido hasta el <b>' + esc(T.limite) + '</b>.' : 'Elige lo que quieras y confirma tu pedido.') + '</p>';
+}
+function notaAviso(){
+  if (!aviso) return '';
+  const h = '<div class="nota ' + aviso.tipo + '">' + esc(aviso.texto) + '</div>';
+  aviso = null;
+  return h;
+}
+
+function verCatalogo(){
+  const boton = T.abierta
+    ? (lineas.length || T.pedido.length ? '<a class="boton" href="#pedido">Ver mi pedido (' + unidades() + ') · ' + euros(total()) + '</a>' : '')
+    : (T.pedido.length ? '<a class="boton" href="#pedido">Ver mi pedido</a>' : '');
+  $v.innerHTML = cabecera() + notaAviso() +
+    (T.productos.length ? '<div class="rejilla">' + [...new Set(T.productos.map(p => p.modelo))].map(m => {
+      const vs = variantes(m), p = vs[0];
+      return '<a class="item" href="#p=' + encodeURIComponent(p.codigo) + '">' + foto(p) + '<b>' + esc(m) + '</b><span>' + precios(vs) + '</span></a>';
+    }).join('') + '</div>'
+      : '<p class="msg">Todavía no hay productos.</p>') +
+    (T.abierta && pendiente() ? '<div class="nota falta">Tienes cambios sin confirmar.</div>' : '') +
+    boton;
+}
+
+function verProducto(codigo){
+  const base = producto(codigo);
+  if (!base) { location.hash = ''; return; }
+  const vs = variantes(base.modelo);
+  // Si hay varias opciones, no se preselecciona ninguna
+  if (sel.modelo !== base.modelo) { sel = { modelo: base.modelo, codigo: vs.length === 1 ? vs[0].codigo : '', talla: '', cantidad: 1 }; guiaAbierta = false; }
+  const p = producto(sel.codigo);
+  $v.innerHTML =
+    '<div class="grande">' + foto(p || base) + '</div>' +
+    '<h2>' + esc(base.modelo) + '</h2><div class="precio">' + (p ? euros(p.precio) : precios(vs)) + '</div>' +
+    (vs.length > 1 ? '<div class="rotulo">¿Para quién?</div><div class="tallas publico">' + vs.map(v =>
+      '<button type="button" data-variante="' + esc(v.codigo) + '" aria-pressed="' + (v.codigo === sel.codigo) + '">' + esc(v.publico || v.nombre) + '</button>').join('') + '</div>' : '') +
+    (!p ? '<p class="como">Elige para ver las tallas.</p>' : '') +
+    (p && p.tallas.length ? '<div class="rotulo">Talla</div><div class="tallas">' + p.tallas.map(t =>
+      '<button type="button" data-talla="' + esc(t) + '" aria-pressed="' + (t === sel.talla) + '">' + esc(t) + '</button>').join('') + '</div>' : '') +
+    (p ? guiaTallas(p) : '') +
+    (T.abierta
+      ? '<div class="rotulo">Cantidad</div><div class="cant"><button type="button" data-sel="-1" aria-label="Una menos">−</button><b>' + sel.cantidad + '</b><button type="button" data-sel="1" aria-label="Una más">+</button></div>' +
+        notaAviso() + '<button class="boton" type="button" id="anadir">Añadir al pedido</button>'
+      : '') +
+    '<a class="boton claro" href="#">← Ver todos los productos</a>';
+  const det = $v.querySelector('details');
+  if (det) det.addEventListener('toggle', () => { guiaAbierta = det.open; });
+}
+
+function verPedido(){
+  const lista = T.abierta ? lineas : T.pedido;
+  let suma = 0;
+  const filas = lista.map((l, i) => {
+    const p = producto(l.codigo);
+    // Con el plazo cerrado valen el nombre y el precio con los que se confirmo
+    const nombre = T.abierta ? (p ? p.nombre : 'Producto no disponible') : l.producto;
+    const precio = T.abierta ? (p ? p.precio : 0) : l.precio;
+    suma += precio * l.cantidad;
+    return '<div class="linea"><div class="arriba"><div>' + esc(nombre) + (l.talla ? '<small>Talla ' + esc(l.talla) + '</small>' : '') + '</div><div>' + euros(precio * l.cantidad) + '</div></div>' +
+      '<div class="abajo">' + (T.abierta
+        ? '<div class="cant"><button type="button" data-i="' + i + '" data-mas="-1" aria-label="Una menos">−</button><b>' + l.cantidad + '</b><button type="button" data-i="' + i + '" data-mas="1" aria-label="Una más">+</button></div><button type="button" class="quitar" data-quitar="' + i + '">Quitar</button>'
+        : '<span>Cantidad: <b>' + l.cantidad + '</b></span>') + '</div></div>';
+  }).join('');
+
+  let estado = '';
+  if (pendiente() && T.abierta) estado = '<div class="nota falta"><b>Falta confirmar.</b> Hasta que no pulses el botón, estos cambios no cuentan.</div>';
+  else if (T.pedido.length) estado = '<div class="nota ok"><b>✅ Pedido confirmado.</b>' + (T.pago ? '<br>' + esc(T.pago) : '') + '</div>';
+
+  let boton = '';
+  if (T.abierta && pendiente()) boton = '<button class="boton" type="button" id="confirmar"' + (enviando ? ' disabled' : '') + '>' +
+    (enviando ? 'Enviando…' : lineas.length ? 'Confirmar pedido' : 'Anular mi pedido') + '</button>';
+
+  $v.innerHTML = '<h2>Mi pedido</h2>' +
+    (filas || '<p class="msg">No tienes nada en el pedido.</p>') +
+    (filas ? '<div class="total"><span>Total</span><span>' + euros(suma) + '</span></div>' : '') +
+    notaAviso() + estado + boton +
+    '<a class="boton claro" href="#">' + (T.abierta ? '+ Añadir más productos' : '← Ver los productos') + '</a>';
+}
+
+function pintar(){
+  if (!T) return;
+  const h = location.hash.slice(1);
+  if (h === 'pedido') verPedido();
+  else if (h.startsWith('p=')) verProducto(decodeURIComponent(h.slice(2)));
+  else verCatalogo();
+}
+
+async function confirmar(){
+  if (enviando) return;
+  enviando = true; pintar();
+  try {
+    // text/plain: Apps Script no responde a la comprobacion previa que exige application/json
+    const r = await fetch(API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t: token, lineas }) });
+    const d = await r.json();
+    if (d && d.ok) {
+      T.pedido = d.pedido; lineas = confirmadas(); borrar(CLAVE);
+      if (!lineas.length) aviso = { tipo: 'ok', texto: 'Tu pedido se ha anulado.' };
+    } else aviso = { tipo: 'mal', texto: (d && d.error) || 'No se ha podido guardar el pedido.' };
+  } catch(e){
+    aviso = { tipo: 'mal', texto: 'No se ha podido confirmar. Comprueba la cobertura y vuelve a intentarlo.' };
+  }
+  enviando = false; pintar();
+}
+
+$v.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || enviando) return;
+  const d = b.dataset;
+  if (d.variante !== undefined) { if (sel.codigo !== d.variante) { sel.codigo = d.variante; sel.talla = ''; } pintar(); }
+  else if (d.talla !== undefined) { sel.talla = d.talla; pintar(); }
+  else if (d.sel) { sel.cantidad = Math.min(MAX, Math.max(1, sel.cantidad + Number(d.sel))); pintar(); }
+  else if (b.id === 'anadir') {
+    const p = producto(sel.codigo);
+    if (!p) { aviso = { tipo: 'mal', texto: 'Elige primero para quién es.' }; pintar(); return; }
+    if (p.tallas.length && !sel.talla) { aviso = { tipo: 'mal', texto: 'Elige primero la talla.' }; pintar(); return; }
+    const ya = lineas.find(l => l.codigo === sel.codigo && l.talla === sel.talla);
+    if (ya) ya.cantidad = Math.min(MAX, ya.cantidad + sel.cantidad);
+    else lineas.push({ codigo: sel.codigo, talla: sel.talla, cantidad: sel.cantidad });
+    cambiado(); sel.modelo = ''; location.hash = 'pedido';
+  }
+  else if (d.mas) { const l = lineas[d.i]; l.cantidad = Math.min(MAX, Math.max(1, l.cantidad + Number(d.mas))); cambiado(); pintar(); }
+  else if (d.quitar !== undefined) { lineas.splice(Number(d.quitar), 1); cambiado(); pintar(); }
+  else if (b.id === 'confirmar') confirmar();
+});
+addEventListener('hashchange', () => { pintar(); scrollTo(0, 0); });
+
+(async function(){
+  if (!token) { $v.innerHTML = '<p class="msg">Abre esta página desde tu carnet.</p>'; return; }
+  try {
+    const r = await fetch(API + '?action=tienda&t=' + encodeURIComponent(token), { redirect: 'follow' });
+    const d = await r.json();
+    if (!d || !d.ok || !d.activo) { $v.innerHTML = '<p class="msg">La tienda es solo para socios con el carnet activo.</p>'; return; }
+    if (!d.visible || !d.productos) { $v.innerHTML = '<p class="msg">La tienda todavía no está abierta.</p>'; return; }
+    T = d;
+    let borrador = null;
+    try { borrador = JSON.parse(leer(CLAVE)); } catch(e){}
+    // Del borrador se descarta lo que ya no se vende
+    lineas = Array.isArray(borrador) && T.abierta
+      ? borrador.filter(l => { const p = producto(l.codigo); return p && (p.tallas.length ? p.tallas.includes(l.talla) : !l.talla); })
+      : confirmadas();
+    pintar();
+  } catch(e){
+    $v.innerHTML = '<p class="msg">No se ha podido cargar la tienda. Prueba de nuevo con cobertura.</p>';
+  }
+})();
+</script>
+</body>
+</html>

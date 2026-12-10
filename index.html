@@ -63,6 +63,7 @@
   .qrcaja p b{display:block;font-size:16px;margin-bottom:2px;color:var(--naranja-prof)}
   .pie{background:var(--naranja);color:var(--verde-osc);text-align:center;font-size:14px;font-weight:700;padding:13px 10px 15px;letter-spacing:.03em}
   .btn-com{display:block;margin:0 18px 18px;text-align:center;text-decoration:none;background:#fff1e4;border:2px solid var(--naranja);color:var(--verde-osc);font-weight:700;font-size:16px;padding:11px 14px;border-radius:999px}
+  .btn-tienda{background:var(--verde-osc);border-color:var(--verde-osc);color:#fff;margin-bottom:10px}
 
   .aviso{margin-top:14px;background:rgba(255,248,236,.96);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;color:var(--tinta);box-shadow:0 2px 8px rgba(0,0,0,.25)}
   .aviso b{color:var(--naranja-prof)}
@@ -163,6 +164,7 @@ function pintarCarnet(d, token){
       '</div>' + acts +
       '<div class="qrcaja"><div class="qr">' + qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) + '</div>' +
         '<p><b>Comprobar carnet</b>Escanéalo con la cámara</p></div>' +
+      (d.tienda ? '<a class="btn-com btn-tienda" href="tienda.html?t=' + encodeURIComponent(token) + '">Haz tu pedido ›</a>' : '') +
       '<a class="btn-com" href="comercios.html?t=' + encodeURIComponent(token) + '">Mira dónde tienes ventajas ›</a>' +
       '<div class="pie">Carnet de socio · Escuela de Jota María de Huerva</div>' +
     '</div>' +
